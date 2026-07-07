@@ -13,6 +13,8 @@ class ExpenseProvider extends ChangeNotifier {
   String _currency = '₹';
   int _selectedMonth = DateTime.now().month;
   int _selectedYear = DateTime.now().year;
+  String _groqApiKey = ''; // TODO: Enter your Groq API Key here
+  List<String> _lastImportedIds = [];
 
   // ──── Getters ────
 
@@ -21,6 +23,7 @@ class ExpenseProvider extends ChangeNotifier {
   String get currency => _currency;
   int get selectedMonth => _selectedMonth;
   int get selectedYear => _selectedYear;
+  String get groqApiKey => _groqApiKey;
 
   /// Expenses filtered to the selected month.
   List<Expense> get monthlyExpenses {
@@ -144,6 +147,29 @@ class ExpenseProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ──── Bulk Import ────
+
+  /// Add multiple expenses at once (for SMS import).
+  void addMultipleExpenses(List<Expense> expenses) {
+    _lastImportedIds = expenses.map((e) => e.id).toList();
+    _expenses.addAll(expenses);
+    if (expenses.isNotEmpty) {
+      _selectedMonth = expenses.first.date.month;
+      _selectedYear = expenses.first.date.year;
+    }
+    _saveToStorage();
+    notifyListeners();
+  }
+
+  /// Undo the last bulk import.
+  void undoLastImport() {
+    if (_lastImportedIds.isEmpty) return;
+    _expenses.removeWhere((e) => _lastImportedIds.contains(e.id));
+    _lastImportedIds.clear();
+    _saveToStorage();
+    notifyListeners();
+  }
+
   // ──── Budget Operations ────
 
   void setBudget(String category, double amount) {
@@ -188,6 +214,12 @@ class ExpenseProvider extends ChangeNotifier {
     // Load currency
     _currency = prefs.getString('currency') ?? '₹';
 
+    // Load Groq API key
+    final savedKey = prefs.getString('groq_api_key');
+    if (savedKey != null) {
+      _groqApiKey = savedKey;
+    }
+
     notifyListeners();
   }
 
@@ -199,6 +231,15 @@ class ExpenseProvider extends ChangeNotifier {
     );
     await prefs.setString('budgets', jsonEncode(_budgets));
     await prefs.setString('currency', _currency);
+    await prefs.setString('groq_api_key', _groqApiKey);
+  }
+
+  // ──── Groq API Key ────
+
+  void setGroqApiKey(String key) {
+    _groqApiKey = key;
+    _saveToStorage();
+    notifyListeners();
   }
 
   // ──── Sample Data for Demo ────

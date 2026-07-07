@@ -83,6 +83,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
   }
 
   Future<void> _pickDate() async {
+    final colors = AppColors.of(context);
     final picked = await showDatePicker(
       context: context,
       initialDate: _selectedDate,
@@ -91,10 +92,10 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.dark(
-              primary: AppColors.accent,
-              surface: AppColors.bgCard,
-            ),
+            colorScheme: Theme.of(context).colorScheme.copyWith(
+                  primary: colors.accent,
+                  surface: colors.bgCard,
+                ),
           ),
           child: child!,
         );
@@ -107,6 +108,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final currency = context.read<ExpenseProvider>().currency;
 
     return Container(
@@ -116,9 +118,9 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
         top: 24,
         bottom: MediaQuery.of(context).viewInsets.bottom + 24,
       ),
-      decoration: const BoxDecoration(
-        color: AppColors.bgSurface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: colors.bgSurface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -131,7 +133,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: colors.textSecondary.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -141,8 +143,8 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
             // Title
             Text(
               isEditing ? 'Edit Expense' : 'Add Expense',
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: colors.textPrimary,
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.5,
@@ -155,26 +157,26 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
               controller: _amountController,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               autofocus: !isEditing,
-              style: const TextStyle(
-                color: AppColors.textPrimary,
+              style: TextStyle(
+                color: colors.textPrimary,
                 fontSize: 28,
                 fontWeight: FontWeight.w700,
               ),
               decoration: InputDecoration(
                 prefixText: '$currency ',
                 prefixStyle: TextStyle(
-                  color: AppColors.accent,
+                  color: colors.accent,
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
                 ),
                 hintText: '0.00',
                 hintStyle: TextStyle(
-                  color: AppColors.textSecondary.withOpacity(0.4),
+                  color: colors.textSecondary.withOpacity(0.4),
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
                 ),
                 filled: true,
-                fillColor: AppColors.bgCard,
+                fillColor: colors.bgCard,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
@@ -188,10 +190,10 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
             const SizedBox(height: 20),
 
             // Category selector
-            const Text(
+            Text(
               'CATEGORY',
               style: TextStyle(
-                color: AppColors.textSecondary,
+                color: colors.textSecondary,
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.2,
@@ -214,12 +216,12 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? cat.color.withOpacity(0.2)
-                          : AppColors.bgCard,
+                          : colors.bgCard,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected
                             ? cat.color
-                            : Colors.white.withOpacity(0.06),
+                            : colors.divider.withOpacity(0.3),
                         width: isSelected ? 1.5 : 1,
                       ),
                     ),
@@ -231,7 +233,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                           size: 16,
                           color: isSelected
                               ? cat.color
-                              : AppColors.textSecondary,
+                              : colors.textSecondary,
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -239,7 +241,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
                           style: TextStyle(
                             color: isSelected
                                 ? cat.color
-                                : AppColors.textSecondary,
+                                : colors.textSecondary,
                             fontWeight: isSelected
                                 ? FontWeight.w600
                                 : FontWeight.w400,
@@ -260,28 +262,28 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
               child: Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.bgCard,
+                  color: colors.bgCard,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.calendar_today_rounded,
-                      color: AppColors.accent,
+                      color: colors.accent,
                       size: 20,
                     ),
                     const SizedBox(width: 12),
                     Text(
                       '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: colors.textPrimary,
                         fontSize: 15,
                       ),
                     ),
                     const Spacer(),
-                    const Icon(
+                    Icon(
                       Icons.chevron_right_rounded,
-                      color: AppColors.textSecondary,
+                      color: colors.textSecondary,
                     ),
                   ],
                 ),
@@ -292,18 +294,18 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
             // Note field
             TextField(
               controller: _noteController,
-              style: const TextStyle(color: AppColors.textPrimary),
+              style: TextStyle(color: colors.textPrimary),
               decoration: InputDecoration(
                 hintText: 'Add a note (optional)',
                 hintStyle: TextStyle(
-                  color: AppColors.textSecondary.withOpacity(0.5),
+                  color: colors.textSecondary.withOpacity(0.5),
                 ),
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.notes_rounded,
-                  color: AppColors.textSecondary,
+                  color: colors.textSecondary,
                 ),
                 filled: true,
-                fillColor: AppColors.bgCard,
+                fillColor: colors.bgCard,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
@@ -319,7 +321,7 @@ class _AddExpenseDialogState extends State<AddExpenseDialog> {
               child: ElevatedButton(
                 onPressed: _save,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.accent,
+                  backgroundColor: colors.accent,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),

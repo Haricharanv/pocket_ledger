@@ -43,3 +43,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Ignore reports and local scripts
+/*.png
+*.docx
+*.pdf
+*.txt
+*.html
+*.py
+*.hprof
+extracted_images/
+base_*.docx
+temp_*.docx

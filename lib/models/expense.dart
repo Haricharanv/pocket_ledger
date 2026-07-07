@@ -6,6 +6,8 @@ class Expense {
   final DateTime date;
   final String note;
   final DateTime createdAt;
+  /// Where this expense originated: 'manual' or 'sms'.
+  final String source;
 
   Expense({
     required this.id,
@@ -14,6 +16,7 @@ class Expense {
     required this.date,
     this.note = '',
     DateTime? createdAt,
+    this.source = 'manual',
   }) : createdAt = createdAt ?? DateTime.now();
 
   /// Create a copy with modified fields.
@@ -23,6 +26,7 @@ class Expense {
     String? category,
     DateTime? date,
     String? note,
+    String? source,
   }) {
     return Expense(
       id: id ?? this.id,
@@ -31,6 +35,7 @@ class Expense {
       date: date ?? this.date,
       note: note ?? this.note,
       createdAt: createdAt,
+      source: source ?? this.source,
     );
   }
 
@@ -43,6 +48,7 @@ class Expense {
       'date': date.toIso8601String(),
       'note': note,
       'createdAt': createdAt.toIso8601String(),
+      'source': source,
     };
   }
 
@@ -57,6 +63,8 @@ class Expense {
       createdAt: json['createdAt'] != null
           ? DateTime.parse(json['createdAt'] as String)
           : DateTime.now(),
+      source: json['source'] as String? ?? 'manual',
     );
   }
 }
+

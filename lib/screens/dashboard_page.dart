@@ -12,6 +12,8 @@ class DashboardPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Consumer<ExpenseProvider>(
       builder: (context, provider, _) {
         final currency = provider.currency;
@@ -35,7 +37,7 @@ class DashboardPage extends StatelessWidget {
                     title: 'TOTAL SPENT',
                     value: '$currency${total.toStringAsFixed(0)}',
                     icon: Icons.account_balance_wallet_rounded,
-                    iconColor: AppColors.accent,
+                    iconColor: colors.accent,
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -47,8 +49,8 @@ class DashboardPage extends StatelessWidget {
                         : 'Not set',
                     icon: Icons.savings_rounded,
                     iconColor: total > budget && budget > 0
-                        ? AppColors.danger
-                        : AppColors.success,
+                        ? colors.danger
+                        : colors.success,
                     trailing: budget > 0
                         ? _BudgetHealthDot(progress: provider.overallBudgetProgress)
                         : null,
@@ -60,10 +62,10 @@ class DashboardPage extends StatelessWidget {
 
             // Top categories
             if (topCats.isNotEmpty) ...[
-              const Text(
+              Text(
                 'TOP CATEGORIES',
                 style: TextStyle(
-                  color: AppColors.textSecondary,
+                  color: colors.textSecondary,
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 1.2,
@@ -107,14 +109,14 @@ class DashboardPage extends StatelessWidget {
                               Text(
                                 cat.name,
                                 style: TextStyle(
-                                  color: AppColors.textSecondary,
+                                  color: colors.textSecondary,
                                   fontSize: 11,
                                 ),
                               ),
                               Text(
                                 '$currency${entry.value.toStringAsFixed(0)}',
-                                style: const TextStyle(
-                                  color: AppColors.textPrimary,
+                                style: TextStyle(
+                                  color: colors.textPrimary,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 16,
                                 ),
@@ -134,10 +136,10 @@ class DashboardPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
+                Text(
                   'RECENT TRANSACTIONS',
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: colors.textSecondary,
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 1.2,
@@ -145,8 +147,8 @@ class DashboardPage extends StatelessWidget {
                 ),
                 Text(
                   '${provider.monthlyExpenses.length} this month',
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
+                  style: TextStyle(
+                    color: colors.textSecondary,
                     fontSize: 11,
                   ),
                 ),
@@ -175,26 +177,28 @@ class _MonthSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         IconButton(
           onPressed: provider.previousMonth,
-          icon: const Icon(
+          icon: Icon(
             Icons.chevron_left_rounded,
-            color: AppColors.textSecondary,
+            color: colors.textSecondary,
           ),
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
           decoration: BoxDecoration(
-            color: AppColors.bgCard,
+            color: colors.bgCard,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             provider.selectedMonthLabel,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
+            style: TextStyle(
+              color: colors.textPrimary,
               fontWeight: FontWeight.w600,
               fontSize: 15,
             ),
@@ -202,9 +206,9 @@ class _MonthSelector extends StatelessWidget {
         ),
         IconButton(
           onPressed: provider.nextMonth,
-          icon: const Icon(
+          icon: Icon(
             Icons.chevron_right_rounded,
-            color: AppColors.textSecondary,
+            color: colors.textSecondary,
           ),
         ),
       ],
@@ -219,13 +223,14 @@ class _BudgetHealthDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     Color color;
     if (progress >= 1.0) {
-      color = AppColors.danger;
+      color = colors.danger;
     } else if (progress >= 0.8) {
-      color = AppColors.warning;
+      color = colors.warning;
     } else {
-      color = AppColors.success;
+      color = colors.success;
     }
 
     return Container(
@@ -253,15 +258,16 @@ class _RecentItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final cat = getCategoryByName(expense.category);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.bgCard,
+        color: colors.bgCard,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white.withOpacity(0.04)),
+        border: Border.all(color: colors.divider.withOpacity(0.3)),
       ),
       child: Row(
         children: [
@@ -273,8 +279,8 @@ class _RecentItem extends StatelessWidget {
               children: [
                 Text(
                   expense.note.isEmpty ? expense.category : expense.note,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: colors.textPrimary,
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
                   ),
@@ -284,8 +290,8 @@ class _RecentItem extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   getRelativeDateLabel(expense.date),
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
+                  style: TextStyle(
+                    color: colors.textSecondary,
                     fontSize: 11,
                   ),
                 ),
@@ -294,8 +300,8 @@ class _RecentItem extends StatelessWidget {
           ),
           Text(
             '-$currency${expense.amount.toStringAsFixed(2)}',
-            style: const TextStyle(
-              color: AppColors.accent,
+            style: TextStyle(
+              color: colors.accent,
               fontWeight: FontWeight.w700,
               fontSize: 15,
             ),
@@ -309,6 +315,8 @@ class _RecentItem extends StatelessWidget {
 class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Container(
       padding: const EdgeInsets.all(40),
       child: Column(
@@ -316,13 +324,13 @@ class _EmptyState extends StatelessWidget {
           Icon(
             Icons.receipt_long_rounded,
             size: 64,
-            color: AppColors.textSecondary.withOpacity(0.3),
+            color: colors.textSecondary.withOpacity(0.3),
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'No expenses yet',
             style: TextStyle(
-              color: AppColors.textSecondary,
+              color: colors.textSecondary,
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),
@@ -331,7 +339,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             'Tap the + button to add your first expense',
             style: TextStyle(
-              color: AppColors.textSecondary.withOpacity(0.6),
+              color: colors.textSecondary.withOpacity(0.6),
               fontSize: 13,
             ),
           ),

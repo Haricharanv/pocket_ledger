@@ -21,6 +21,8 @@ class ExpenseCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Dismissible(
       key: Key(expense.id),
       direction: DismissDirection.endToStart,
@@ -31,15 +33,15 @@ class ExpenseCard extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              AppColors.danger.withOpacity(0.0),
-              AppColors.danger.withOpacity(0.3),
+              colors.danger.withOpacity(0.0),
+              colors.danger.withOpacity(0.3),
             ],
           ),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.delete_rounded,
-          color: AppColors.danger,
+          color: colors.danger,
           size: 28,
         ),
       ),
@@ -47,17 +49,17 @@ class ExpenseCard extends StatelessWidget {
         return await showDialog<bool>(
           context: context,
           builder: (ctx) => AlertDialog(
-            backgroundColor: AppColors.bgCard,
+            backgroundColor: colors.bgCard,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
-            title: const Text(
+            title: Text(
               'Delete Expense',
-              style: TextStyle(color: AppColors.textPrimary),
+              style: TextStyle(color: colors.textPrimary),
             ),
             content: Text(
               'Are you sure you want to delete this expense of $currencySymbol${expense.amount.toStringAsFixed(2)}?',
-              style: const TextStyle(color: AppColors.textSecondary),
+              style: TextStyle(color: colors.textSecondary),
             ),
             actions: [
               TextButton(
@@ -67,7 +69,7 @@ class ExpenseCard extends StatelessWidget {
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(true),
                 style: TextButton.styleFrom(
-                  foregroundColor: AppColors.danger,
+                  foregroundColor: colors.danger,
                 ),
                 child: const Text('Delete'),
               ),
@@ -82,10 +84,10 @@ class ExpenseCard extends StatelessWidget {
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppColors.bgCard,
+            color: colors.bgCard,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: Colors.white.withOpacity(0.04),
+              color: colors.divider.withOpacity(0.3),
             ),
           ),
           child: Row(
@@ -98,8 +100,8 @@ class ExpenseCard extends StatelessWidget {
                   children: [
                     Text(
                       expense.category,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
+                      style: TextStyle(
+                        color: colors.textPrimary,
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
                       ),
@@ -109,8 +111,8 @@ class ExpenseCard extends StatelessWidget {
                       expense.note.isEmpty
                           ? getRelativeDateLabel(expense.date)
                           : expense.note,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
+                      style: TextStyle(
+                        color: colors.textSecondary,
                         fontSize: 12,
                       ),
                       maxLines: 1,
@@ -124,8 +126,8 @@ class ExpenseCard extends StatelessWidget {
                 children: [
                   Text(
                     '$currencySymbol${expense.amount.toStringAsFixed(2)}',
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
+                    style: TextStyle(
+                      color: colors.textPrimary,
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
@@ -133,8 +135,8 @@ class ExpenseCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     formatDateShort(expense.date),
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      color: colors.textSecondary,
                       fontSize: 11,
                     ),
                   ),

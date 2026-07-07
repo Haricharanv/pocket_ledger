@@ -30,6 +30,8 @@ class _ChartsPageState extends State<ChartsPage>
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Consumer<ExpenseProvider>(
       builder: (context, provider, _) {
         return Column(
@@ -37,21 +39,21 @@ class _ChartsPageState extends State<ChartsPage>
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.bgCard,
+                color: colors.bgCard,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: TabBar(
                 controller: _tabController,
                 onTap: (_) => setState(() {}),
                 indicator: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.2),
+                  color: colors.accent.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.accent, width: 1),
+                  border: Border.all(color: colors.accent, width: 1),
                 ),
                 indicatorSize: TabBarIndicatorSize.tab,
                 dividerColor: Colors.transparent,
-                labelColor: AppColors.accent,
-                unselectedLabelColor: AppColors.textSecondary,
+                labelColor: colors.accent,
+                unselectedLabelColor: colors.textSecondary,
                 labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                 tabs: const [Tab(text: 'Pie'), Tab(text: 'Trend'), Tab(text: 'Budget')],
               ),
@@ -80,6 +82,7 @@ class _PieChartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final totals = provider.categoryTotals;
     if (totals.isEmpty) return _ChartEmpty(message: 'Add expenses to see the breakdown');
     final total = totals.values.fold(0.0, (s, v) => s + v);
@@ -121,10 +124,10 @@ class _PieChartView extends StatelessWidget {
                     children: [
                       Container(width: 12, height: 12, decoration: BoxDecoration(color: cat.color, borderRadius: BorderRadius.circular(3))),
                       const SizedBox(width: 10),
-                      Expanded(child: Text(cat.name, style: const TextStyle(color: AppColors.textPrimary, fontSize: 14))),
-                      Text('${provider.currency}${entry.value.toStringAsFixed(0)}', style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 14)),
+                      Expanded(child: Text(cat.name, style: TextStyle(color: colors.textPrimary, fontSize: 14))),
+                      Text('${provider.currency}${entry.value.toStringAsFixed(0)}', style: TextStyle(color: colors.textPrimary, fontWeight: FontWeight.w600, fontSize: 14)),
                       const SizedBox(width: 10),
-                      SizedBox(width: 40, child: Text('${pct.toStringAsFixed(1)}%', textAlign: TextAlign.right, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12))),
+                      SizedBox(width: 40, child: Text('${pct.toStringAsFixed(1)}%', textAlign: TextAlign.right, style: TextStyle(color: colors.textSecondary, fontSize: 12))),
                     ],
                   ),
                 );
@@ -143,6 +146,7 @@ class _LineChartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final dailyTotals = provider.dailyTotals;
     if (dailyTotals.isEmpty) return _ChartEmpty(message: 'Add expenses to see the spending trend');
 
@@ -158,20 +162,20 @@ class _LineChartView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Daily Spending', style: const TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
+          Text('Daily Spending', style: TextStyle(color: colors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
-          Text(provider.selectedMonthLabel, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+          Text(provider.selectedMonthLabel, style: TextStyle(color: colors.textSecondary, fontSize: 12)),
           const SizedBox(height: 24),
           Expanded(
             child: LineChart(
               LineChartData(
                 gridData: FlGridData(show: true, drawVerticalLine: false, horizontalInterval: maxY > 0 ? maxY / 4 : 1,
-                  getDrawingHorizontalLine: (value) => FlLine(color: Colors.white.withOpacity(0.05), strokeWidth: 1)),
+                  getDrawingHorizontalLine: (value) => FlLine(color: colors.divider.withOpacity(0.3), strokeWidth: 1)),
                 titlesData: FlTitlesData(
                   leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 50,
-                    getTitlesWidget: (value, meta) => Text('${provider.currency}${value.toInt()}', style: const TextStyle(color: AppColors.textSecondary, fontSize: 10)))),
+                    getTitlesWidget: (value, meta) => Text('${provider.currency}${value.toInt()}', style: TextStyle(color: colors.textSecondary, fontSize: 10)))),
                   bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, interval: 5,
-                    getTitlesWidget: (value, meta) => Text('${value.toInt()}', style: const TextStyle(color: AppColors.textSecondary, fontSize: 10)))),
+                    getTitlesWidget: (value, meta) => Text('${value.toInt()}', style: TextStyle(color: colors.textSecondary, fontSize: 10)))),
                   topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                   rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                 ),
@@ -179,15 +183,15 @@ class _LineChartView extends StatelessWidget {
                 lineBarsData: [
                   LineChartBarData(
                     spots: spots, isCurved: true, curveSmoothness: 0.3,
-                    color: AppColors.accent, barWidth: 2.5,
+                    color: colors.accent, barWidth: 2.5,
                     dotData: FlDotData(show: true,
                       getDotPainter: (spot, percent, bar, index) {
-                        if (spot.y > 0) return FlDotCirclePainter(radius: 3, color: AppColors.accent, strokeWidth: 1.5, strokeColor: AppColors.bgPrimary);
+                        if (spot.y > 0) return FlDotCirclePainter(radius: 3, color: colors.accent, strokeWidth: 1.5, strokeColor: colors.bgPrimary);
                         return FlDotCirclePainter(radius: 0, color: Colors.transparent, strokeWidth: 0, strokeColor: Colors.transparent);
                       }),
                     belowBarData: BarAreaData(show: true,
                       gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                        colors: [AppColors.accent.withOpacity(0.25), AppColors.accent.withOpacity(0.0)])),
+                        colors: [colors.accent.withOpacity(0.25), colors.accent.withOpacity(0.0)])),
                   ),
                 ],
                 minY: 0,
@@ -207,6 +211,7 @@ class _BarChartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final budgets = provider.budgets;
     final catTotals = provider.categoryTotals;
     if (budgets.isEmpty) return _ChartEmpty(message: 'Set budgets in Settings to see this chart');
@@ -219,12 +224,12 @@ class _BarChartView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Budget vs Actual', style: TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
+          Text('Budget vs Actual', style: TextStyle(color: colors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           Row(children: [
-            _LegendDot(color: AppColors.accent, label: 'Spent'),
+            _LegendDot(color: colors.accent, label: 'Spent'),
             const SizedBox(width: 16),
-            _LegendDot(color: AppColors.success, label: 'Budget'),
+            _LegendDot(color: colors.success, label: 'Budget'),
           ]),
           const SizedBox(height: 24),
           Expanded(
@@ -236,15 +241,15 @@ class _BarChartView extends StatelessWidget {
                   final spent = catTotals[cat] ?? 0;
                   final budget = budgets[cat] ?? 0;
                   return BarChartGroupData(x: i, barRods: [
-                    BarChartRodData(toY: spent, color: spent > budget ? AppColors.danger : AppColors.accent, width: 12,
+                    BarChartRodData(toY: spent, color: spent > budget ? colors.danger : colors.accent, width: 12,
                       borderRadius: const BorderRadius.vertical(top: Radius.circular(4))),
-                    BarChartRodData(toY: budget, color: AppColors.success.withOpacity(0.5), width: 12,
+                    BarChartRodData(toY: budget, color: colors.success.withOpacity(0.5), width: 12,
                       borderRadius: const BorderRadius.vertical(top: Radius.circular(4))),
                   ]);
                 }),
                 titlesData: FlTitlesData(
                   leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 50,
-                    getTitlesWidget: (value, meta) => Text('${provider.currency}${value.toInt()}', style: const TextStyle(color: AppColors.textSecondary, fontSize: 9)))),
+                    getTitlesWidget: (value, meta) => Text('${provider.currency}${value.toInt()}', style: TextStyle(color: colors.textSecondary, fontSize: 9)))),
                   bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: true,
                     getTitlesWidget: (value, meta) {
                       final idx = value.toInt();
@@ -256,7 +261,7 @@ class _BarChartView extends StatelessWidget {
                   rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                 ),
                 gridData: FlGridData(show: true, drawVerticalLine: false,
-                  getDrawingHorizontalLine: (value) => FlLine(color: Colors.white.withOpacity(0.05), strokeWidth: 1)),
+                  getDrawingHorizontalLine: (value) => FlLine(color: colors.divider.withOpacity(0.3), strokeWidth: 1)),
                 borderData: FlBorderData(show: false),
               ),
               duration: const Duration(milliseconds: 600), curve: Curves.easeOutCubic,
@@ -275,10 +280,11 @@ class _LegendDot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Row(mainAxisSize: MainAxisSize.min, children: [
       Container(width: 10, height: 10, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3))),
       const SizedBox(width: 6),
-      Text(label, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+      Text(label, style: TextStyle(color: colors.textSecondary, fontSize: 12)),
     ]);
   }
 }
@@ -289,10 +295,11 @@ class _ChartEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     return Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-      Icon(Icons.bar_chart_rounded, size: 64, color: AppColors.textSecondary.withOpacity(0.3)),
+      Icon(Icons.bar_chart_rounded, size: 64, color: colors.textSecondary.withOpacity(0.3)),
       const SizedBox(height: 16),
-      Text(message, style: const TextStyle(color: AppColors.textSecondary, fontSize: 14), textAlign: TextAlign.center),
+      Text(message, style: TextStyle(color: colors.textSecondary, fontSize: 14), textAlign: TextAlign.center),
     ]));
   }
 }

@@ -18,6 +18,8 @@ class _ExpensesPageState extends State<ExpensesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Consumer<ExpenseProvider>(
       builder: (context, provider, _) {
         var expenses = provider.monthlyExpenses;
@@ -64,8 +66,8 @@ class _ExpensesPageState extends State<ExpensesPage> {
                 children: [
                   Text(
                     '${expenses.length} expense${expenses.length != 1 ? 's' : ''}',
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
+                    style: TextStyle(
+                      color: colors.textSecondary,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -73,7 +75,7 @@ class _ExpensesPageState extends State<ExpensesPage> {
                   Text(
                     'Swipe left to delete',
                     style: TextStyle(
-                      color: AppColors.textSecondary.withOpacity(0.5),
+                      color: colors.textSecondary.withOpacity(0.5),
                       fontSize: 11,
                     ),
                   ),
@@ -133,6 +135,8 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
@@ -141,13 +145,13 @@ class _FilterChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected
-              ? (color ?? AppColors.accent).withOpacity(0.2)
-              : AppColors.bgCard,
+              ? (color ?? colors.accent).withOpacity(0.2)
+              : colors.bgCard,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected
-                ? (color ?? AppColors.accent)
-                : Colors.white.withOpacity(0.06),
+                ? (color ?? colors.accent)
+                : colors.divider.withOpacity(0.3),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -159,8 +163,8 @@ class _FilterChip extends StatelessWidget {
                 icon,
                 size: 14,
                 color: isSelected
-                    ? (color ?? AppColors.accent)
-                    : AppColors.textSecondary,
+                    ? (color ?? colors.accent)
+                    : colors.textSecondary,
               ),
               const SizedBox(width: 4),
             ],
@@ -168,8 +172,8 @@ class _FilterChip extends StatelessWidget {
               label,
               style: TextStyle(
                 color: isSelected
-                    ? (color ?? AppColors.accent)
-                    : AppColors.textSecondary,
+                    ? (color ?? colors.accent)
+                    : colors.textSecondary,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
                 fontSize: 13,
               ),
@@ -188,6 +192,8 @@ class _EmptyFilterState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -195,15 +201,15 @@ class _EmptyFilterState extends StatelessWidget {
           Icon(
             Icons.search_off_rounded,
             size: 56,
-            color: AppColors.textSecondary.withOpacity(0.3),
+            color: colors.textSecondary.withOpacity(0.3),
           ),
           const SizedBox(height: 16),
           Text(
             filter != null
                 ? 'No $filter expenses this month'
                 : 'No expenses this month',
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              color: colors.textSecondary,
               fontSize: 15,
             ),
           ),

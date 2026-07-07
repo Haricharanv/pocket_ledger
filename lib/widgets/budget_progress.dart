@@ -18,27 +18,28 @@ class BudgetProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
     final progress = budget > 0 ? (spent / budget).clamp(0.0, 1.0) : 0.0;
     final percentage = (progress * 100).toInt();
     final cat = getCategoryByName(category);
 
     Color progressColor;
     if (progress >= 1.0) {
-      progressColor = AppColors.danger;
+      progressColor = colors.danger;
     } else if (progress >= 0.8) {
-      progressColor = AppColors.warning;
+      progressColor = colors.warning;
     } else {
-      progressColor = AppColors.success;
+      progressColor = colors.success;
     }
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.bgCard,
+        color: colors.bgCard,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: Colors.white.withOpacity(0.04),
+          color: colors.divider.withOpacity(0.3),
         ),
       ),
       child: Column(
@@ -57,8 +58,8 @@ class BudgetProgress extends StatelessWidget {
               Expanded(
                 child: Text(
                   category,
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    color: colors.textPrimary,
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                   ),
@@ -81,7 +82,7 @@ class BudgetProgress extends StatelessWidget {
               Container(
                 height: 6,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.06),
+                  color: colors.divider.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
